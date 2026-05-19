@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ASR dan TTS Bunga Indonesia</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Florist Voice Lab</p>
+            <h1>ASR dan TTS Bunga Indonesia</h1>
+          </div>
+        </div>
+        <div class="model-chip" id="modelChip">ASR lokal belum dilatih</div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel asr-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Automatic Speech Recognition Lokal</p>
+              <h2>Dataset dan Inferensi</h2>
+            </div>
+            <button class="ghost-button" id="refreshBtn" type="button">Refresh</button>
+          </div>
+
+          <div class="control-row">
+            <label class="field">
+              <span>Label Bunga</span>
+              <select id="sampleLabel"></select>
+            </label>
+            <button id="recordSampleBtn" class="primary-button" type="button">Rekam Sampel</button>
+            <button id="uploadSampleBtn" class="ghost-button" type="button">Upload Audio</button>
+            <input id="sampleFiles" class="visually-hidden" type="file" accept="audio/*" multiple />
+            <button id="trainBtn" class="accent-button" type="button">Latih Model</button>
+          </div>
+
+          <div class="status-line" id="sampleStatus">Dataset lokal siap diisi.</div>
+          <div class="dataset-summary" id="datasetSummary">
+            <div>
+              <span>Total Sampel</span>
+              <strong id="totalSamples">0</strong>
+            </div>
+            <div>
+              <span>Label Terisi</span>
+              <strong id="activeLabels">0/10</strong>
+            </div>
+            <div>
+              <span>Terbanyak</span>
+              <strong id="largestLabel">-</strong>
+            </div>
+          </div>
+          <div class="flower-grid" id="datasetGrid"></div>
+
+          <div class="divider"></div>
+
+          <div class="inference-grid">
+            <div class="record-box">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Inferensi Mikrofon</p>
+                  <h3>Prediksi Bunga</h3>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="autoSpeakToggle" checked />
+                  <span>ASR ke TTS</span>
+                </label>
+              </div>
+              <button id="recordPredictBtn" class="record-button" type="button">Rekam Uji</button>
+              <div class="status-line" id="predictStatus">Menunggu audio uji.</div>
+              <div class="prediction-card" id="predictionCard">
+                <div class="flower-art" id="flowerArt"></div>
+                <div class="prediction-copy">
+                  <span class="result-label">Hasil Prediksi</span>
+                  <strong id="predictedWord">-</strong>
+                  <span id="scientificName">-</span>
+                  <div class="confidence-meter">
+                    <div id="confidenceFill"></div>
+                  </div>
+                  <span id="confidenceText">Confidence 0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mfcc-box">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Ekstraksi Fitur</p>
+                  <h3>Visualisasi MFCC</h3>
+                </div>
+              </div>
+              <canvas id="mfccCanvas" width="520" height="260"></canvas>
+              <div class="probability-list" id="probabilityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel tts-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Text-to-Speech</p>
+              <h2>Suara Bahasa Indonesia</h2>
+            </div>
+          </div>
+
+          <label class="field text-field">
+            <span>Teks</span>
+            <textarea id="ttsText" rows="8">Mawar</textarea>
+          </label>
+
+          <div class="segmented-wrap">
+            <div>
+              <span class="field-title">Gender Suara</span>
+              <div class="segmented" id="genderGroup">
+                <button class="segment active" type="button" data-value="female">Perempuan</button>
+                <button class="segment" type="button" data-value="male">Laki-laki</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-title">Kecepatan</span>
+              <div class="segmented" id="speedGroup">
+                <button class="segment" type="button" data-value="slow">Slow</button>
+                <button class="segment active" type="button" data-value="normal">Normal</button>
+                <button class="segment" type="button" data-value="fast">Fast</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tts-actions">
+            <button id="speakBtn" class="primary-button tts-generate-button" type="button">Hasilkan Suara dari Teks</button>
+            <a id="downloadLink" class="download-link disabled" href="#" download>Download MP3</a>
+          </div>
+
+          <audio id="ttsAudio" controls></audio>
+          <div class="status-line" id="ttsStatus">TTS siap.</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+numpy==2.0.2
+librosa==0.10.2.post1
+scikit-learn==1.6.0
+joblib==1.4.2
+edge-tts==7.2.8
+aiohttp==3.9.5
+pydantic==2.10.4

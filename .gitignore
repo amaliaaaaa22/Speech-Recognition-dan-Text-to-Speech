@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+server*.log
+models/*.joblib
+data/dataset/**/*.wav
+data/dataset/**/*.mp3
+data/dataset/**/*.flac
+data/dataset/**/*.ogg
+data/dataset/**/*.m4a
+data/recordings/*
+outputs/*
+!data/recordings/.gitkeep
+!outputs/.gitkeep
